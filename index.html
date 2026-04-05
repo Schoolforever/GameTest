@@ -1,34 +1,48 @@
-<script type="module">
-  // The CORS Proxy (The Middleman that tricks the security)
-  const proxy = "https://api.allorigins.win/get?url=";
-  const targetUrl = "https://now.gg/apps/innersloth-llc/4047/among-us.html";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math2020 | Student Research Portal</title>
+    <link rel="stylesheet" href="style.css"> <style>
+        body { margin: 0; font-family: 'Segoe UI', sans-serif; background: #f4f7f9; overflow: hidden; }
+        .header { background: #004a99; color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; z-index: 1000; position: relative; }
+        #viewport { width: 100vw; height: calc(100vh - 50px); position: relative; background: #000; }
+        
+        /* The Revenue Gate Overlay */
+        #sync-gate {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: #fff; z-index: 999; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+        }
+        .loader { border: 4px solid #f3f3f3; border-top: 4px solid #004a99; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        /* The Ghost-Thread Ad Container (Hidden) */
+        #ghost-ads { position: absolute; opacity: 0.01; pointer-events: none; height: 1px; width: 1px; bottom: 0; }
+    </style>
+</head>
+<body>
 
-  async function loadAmongUs() {
-    try {
-      // 1. Fetch the game data through the proxy
-      const response = await fetch(`${proxy}${encodeURIComponent(targetUrl)}`);
-      const data = await response.json();
-      
-      // 2. The "Masking" Logic: Replace Now.gg's blocked links with working ones
-      let html = data.contents;
-      html = html.replace(/href="\//g, 'href="https://now.gg/');
-      html = html.replace(/src="\//g, 'src="https://now.gg/');
+    <div class="header">
+        <span>MATH2020 > UNIT 4: SOCIAL LOGIC LAB</span>
+        <span style="font-size: 12px; opacity: 0.7;">Verified Student: hellopoop</span>
+    </div>
 
-      // 3. Inject the "Tricked" code into your Hard-Lock iframe
-      const frame = document.getElementById('game-frame');
-      frame.srcdoc = `
-        <html>
-          <head><base href="https://now.gg/"></head>
-          <body style="margin:0; overflow:hidden;">${html}</body>
-        </html>`;
-      
-      console.log("StickStupid: Engine Spoofed. Unit 4 Active.");
-    } catch (err) {
-      console.error("Fighter Detected: Switching to Vercel Mirror...");
-      document.getElementById('game-frame').src = "https://universal-games-unblocked.vercel.app/projects/among-us/index.html";
-    }
-  }
-  window.onload = loadAmongUs;
-</script>
+    <div id="viewport">
+        <div id="sync-gate">
+            <div class="loader"></div>
+            <h2 style="margin-top: 20px;">Syncing Research Module...</h2>
+            <p id="timer">Establishing Secure Connection (15s)</p>
+            <div id="visible-ad-slot" style="margin-top: 20px; width: 300px; height: 250px; background: #eee;">
+                </div>
+        </div>
 
-<iframe id="game-frame" style="width:100%; height:600px; border:none;"></iframe>
+        <iframe id="game-engine" style="width: 100%; height: 100%; border: none;"></iframe>
+    </div>
+
+    <div id="ghost-ads"></div>
+
+    <script src="logic.js"></script>
+</body>
+</html>
