@@ -1,0 +1,34 @@
+<script type="module">
+  // The CORS Proxy (The Middleman that tricks the security)
+  const proxy = "https://api.allorigins.win/get?url=";
+  const targetUrl = "https://now.gg/apps/innersloth-llc/4047/among-us.html";
+
+  async function loadAmongUs() {
+    try {
+      // 1. Fetch the game data through the proxy
+      const response = await fetch(`${proxy}${encodeURIComponent(targetUrl)}`);
+      const data = await response.json();
+      
+      // 2. The "Masking" Logic: Replace Now.gg's blocked links with working ones
+      let html = data.contents;
+      html = html.replace(/href="\//g, 'href="https://now.gg/');
+      html = html.replace(/src="\//g, 'src="https://now.gg/');
+
+      // 3. Inject the "Tricked" code into your Hard-Lock iframe
+      const frame = document.getElementById('game-frame');
+      frame.srcdoc = `
+        <html>
+          <head><base href="https://now.gg/"></head>
+          <body style="margin:0; overflow:hidden;">${html}</body>
+        </html>`;
+      
+      console.log("StickStupid: Engine Spoofed. Unit 4 Active.");
+    } catch (err) {
+      console.error("Fighter Detected: Switching to Vercel Mirror...");
+      document.getElementById('game-frame').src = "https://universal-games-unblocked.vercel.app/projects/among-us/index.html";
+    }
+  }
+  window.onload = loadAmongUs;
+</script>
+
+<iframe id="game-frame" style="width:100%; height:600px; border:none;"></iframe>
